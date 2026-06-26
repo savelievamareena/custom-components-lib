@@ -8,13 +8,16 @@ export default {
     parameters: {
         layout: "centered",
     },
+    argTypes: {
+        icon: { control: false },
+    },
     tags: ["autodocs"],
 } as Meta;
 
 export const Primary: StoryObj<TextFieldProps> = {
     args: {
         disabled: false,
-        error: true,
+        error: false,
         variant: "outlined",
         label: "Name",
     },

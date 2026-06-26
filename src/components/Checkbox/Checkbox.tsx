@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useId } from "react";
 import { type CheckboxProps } from "./Checkbox.types";
 import styles from "./Checkbox.module.scss";
 
-const Checkbox = ({ label, checked = false, ...props }: CheckboxProps) => {
+const Checkbox = ({ label, checked = false, onChange, ...props }: CheckboxProps) => {
+    const id = useId();
     const [isChecked, setIsChecked] = useState(checked);
 
     function handleClick() {
@@ -10,20 +11,15 @@ const Checkbox = ({ label, checked = false, ...props }: CheckboxProps) => {
     }
 
     return (
-        <div
-            className={styles.checkbox_wrapper}
-            onClick={props.disabled ? undefined : handleClick}
-            id={"my_checkbox"}
-        >
+        <div className={styles.checkbox_wrapper} onClick={props.disabled ? undefined : handleClick}>
             <input
-                value={props.value}
+                {...props}
                 type='checkbox'
                 checked={isChecked}
-                id={"my_checkbox_input"}
-                onChange={props.onChange}
-                {...props}
+                id={id}
+                onChange={(e) => onChange?.(e)}
             />
-            <label className={props.disabled ? styles.disabled : ""} htmlFor={"my_checkbox_input"}>
+            <label className={props.disabled ? styles.disabled : ""} htmlFor={id}>
                 {label}
             </label>
         </div>

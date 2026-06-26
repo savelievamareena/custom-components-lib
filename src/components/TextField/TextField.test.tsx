@@ -6,13 +6,13 @@ import TextField from "./TextField";
 describe("TextField Component", () => {
     it("renders the input with initial text", () => {
         const initialText = "Hello";
-        render(<TextField text={initialText} label='Name' />);
-        expect(screen.getByRole("input")).toHaveValue(initialText);
+        render(<TextField value={initialText} label='Name' />);
+        expect(screen.getByRole("textbox")).toHaveValue(initialText);
     });
 
     it("updates the value when changed", () => {
         const { getByRole } = render(<TextField label='Name' />);
-        const input = getByRole("input");
+        const input = getByRole("textbox");
         fireEvent.change(input, { target: { value: "New Text" } });
         expect(input).toHaveValue("New Text");
     });
@@ -25,13 +25,13 @@ describe("TextField Component", () => {
 
     it("applies variant styles", () => {
         const { getByRole } = render(<TextField variant='outlined' label='Outlined' />);
-        const input = getByRole("input");
+        const input = getByRole("textbox");
         expect(input.parentElement).toHaveClass("outlined");
     });
 
     it("handles disabled state", () => {
         const { getByRole } = render(<TextField disabled label='Disabled' />);
-        const input = getByRole("input");
+        const input = getByRole("textbox");
         expect(input).toBeDisabled();
     });
 

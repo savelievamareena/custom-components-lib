@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, CSSProperties } from "react";
+import React, { useEffect, useId, useRef, useState, CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import classNames from "classnames";
 import { TextField } from "../TextField";
@@ -6,7 +6,8 @@ import ArrowDown from "../../../assets/ArrowDown.svg";
 import { type SelectProps } from "./Select.types";
 import styles from "./Select.module.scss";
 
-const Select = ({ label, options, ...props }: SelectProps) => {
+const Select = ({ label, options, onSelect, ...props }: SelectProps) => {
+    const listboxId = useId();
     const [isOptionsVisible, setIsOptionsVisible] = useState(false);
     const [selectElementRect, setSelectElementRect] = useState<null | DOMRect>(null);
     const [selectedOption, setSelectedOption] = useState("");
@@ -57,6 +58,7 @@ const Select = ({ label, options, ...props }: SelectProps) => {
     const handleOptionClick = (i: number) => {
         setSelectedOptionIndex(i);
         setIsOptionsVisible(false);
+        onSelect?.(options[i]);
     };
 
     useEffect(() => {
@@ -138,23 +140,31 @@ const Select = ({ label, options, ...props }: SelectProps) => {
 
     return (
         <div>
-            <div role={"select"} onClick={handleSelectClick} ref={toggleRef} {...props}>
+            <div
+                role='combobox'
+                aria-haspopup='listbox'
+                aria-expanded={isOptionsVisible}
+                aria-controls={listboxId}
+                onClick={handleSelectClick}
+                ref={toggleRef}
+                {...props}
+            >
                 <TextField
-                    text={selectedOption}
+                    value={selectedOption}
                     icon={<ArrowDown />}
                     error={false}
                     label={label}
                     variant={"outlined"}
                     readOnly={true}
-                    onChange={props.onChange}
                 />
             </div>
 
             {createPortal(
                 isOptionsVisible ? (
                     <div
+                        id={listboxId}
                         className={classes}
-                        role={"menu"}
+                        role='listbox'
                         ref={optionsRef}
                         style={positionCalculated}
                     >
@@ -164,7 +174,8 @@ const Select = ({ label, options, ...props }: SelectProps) => {
                                     [styles.selected]:
                                         selectedOptionIndex !== null && i === selectedOptionIndex,
                                 })}
-                                role={"option"}
+                                role='option'
+                                aria-selected={selectedOptionIndex === i}
                                 key={i}
                                 onClick={() => handleOptionClick(i)}
                             >

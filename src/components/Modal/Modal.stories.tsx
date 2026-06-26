@@ -6,7 +6,13 @@ export default {
     title: "Components/Modal",
     component: Modal,
     parameters: {
-        layout: "centered",
+        layout: "fullscreen",
+        docs: {
+            story: {
+                inline: false,
+                iframeHeight: 400,
+            },
+        },
     },
     tags: ["autodocs"],
 } as Meta;

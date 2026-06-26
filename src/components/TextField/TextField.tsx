@@ -3,13 +3,19 @@ import classNames from "classnames";
 import { type TextFieldProps } from "./TextField.types";
 import styles from "./TextField.module.scss";
 
-const TextField = ({ text = "", error, variant = "standard", label, ...props }: TextFieldProps) => {
-    const [inputValue, setInputValue] = useState(text);
+const TextField = ({
+    value = "",
+    error,
+    variant = "standard",
+    label,
+    ...props
+}: TextFieldProps) => {
+    const [inputValue, setInputValue] = useState(value);
     const inputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
-        setInputValue(text);
-    }, [text]);
+        setInputValue(value);
+    }, [value]);
 
     const handleSvgClick = (event: React.MouseEvent) => {
         event.stopPropagation();
@@ -29,7 +35,6 @@ const TextField = ({ text = "", error, variant = "standard", label, ...props }: 
     return (
         <label className={classes}>
             <span
-                role={"label"}
                 className={classNames(styles.text_field_label, {
                     [styles.focused]: inputValue || error,
                 })}
@@ -37,7 +42,6 @@ const TextField = ({ text = "", error, variant = "standard", label, ...props }: 
                 {label}
             </span>
             <input
-                role={"input"}
                 ref={inputRef}
                 value={inputValue}
                 className={styles.text_field_input}
