@@ -31,17 +31,19 @@ const Modal = ({ open, onClose, ...props }: ModalProps) => {
 
     const stopPropagation = (e: React.MouseEvent) => e.stopPropagation();
 
-    return (
-        <div>
-            {createPortal(
-                <div className={classes} onClick={handleOutsideClick} role={"dialog"} {...props}>
-                    <div className={styles.modal} onClick={stopPropagation}>
-                        {props.children}
-                    </div>
-                </div>,
-                document.body,
-            )}
-        </div>
+    return createPortal(
+        <div className={classes} onClick={handleOutsideClick}>
+            <div
+                className={styles.modal}
+                role='dialog'
+                aria-modal='true'
+                onClick={stopPropagation}
+                {...props}
+            >
+                {props.children}
+            </div>
+        </div>,
+        document.body,
     );
 };
 

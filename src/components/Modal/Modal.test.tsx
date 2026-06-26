@@ -10,7 +10,7 @@ describe("Modal Component", () => {
                 Modal Content
             </Modal>,
         );
-        expect(screen.getByRole("dialog")).toHaveClass("modal_wrapper opened");
+        expect(screen.getByRole("dialog").parentElement).toHaveClass("modal_wrapper", "opened");
     });
 
     it("should not be visible when the open prop is false", () => {
@@ -19,7 +19,7 @@ describe("Modal Component", () => {
                 Modal Content
             </Modal>,
         );
-        expect(screen.queryByRole("dialog")).not.toHaveClass("opened");
+        expect(screen.getByRole("dialog").parentElement).toHaveClass("modal_wrapper", "closed");
     });
 
     it("should call onClose when the escape key is pressed", () => {
@@ -40,7 +40,7 @@ describe("Modal Component", () => {
                 Modal Content
             </Modal>,
         );
-        fireEvent.click(screen.getByRole("dialog"));
+        fireEvent.click(screen.getByRole("dialog").parentElement!);
         expect(onClose).toHaveBeenCalledTimes(1);
     });
 

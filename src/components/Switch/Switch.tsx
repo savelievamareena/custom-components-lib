@@ -3,8 +3,13 @@ import classNames from "classnames";
 import { SwitchProps } from "./Switch.types";
 import styles from "./Switch.module.scss";
 
-const Switch = ({ ...props }: SwitchProps) => {
-    const [isChecked, setIsChecked] = useState(props.checked);
+const Switch = ({ checked, onChange, ...props }: SwitchProps) => {
+    const [isChecked, setIsChecked] = useState(checked ?? false);
+
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setIsChecked(event.target.checked);
+        onChange?.(event);
+    };
 
     const toggleSwitch = () => {
         setIsChecked((prev) => !prev);
@@ -19,12 +24,11 @@ const Switch = ({ ...props }: SwitchProps) => {
     return (
         <>
             <input
+                {...props}
                 type='checkbox'
                 checked={isChecked}
-                disabled={props.disabled}
                 className={styles.toggle_input}
-                onChange={props.onChange}
-                {...props}
+                onChange={handleChange}
             />
             <div className={classes} onClick={props.disabled ? undefined : toggleSwitch}>
                 <div className={styles.toggle}></div>
